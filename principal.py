@@ -1,7 +1,8 @@
 from modulos.menus import ejecutar_menu_principal, iniciar_sesion, registrar_usuario
 from modulos.funciones import es_un_numero, validar_rango
-
+from modulos.archivos import guardar_usuarios
 usuarios_registrados = [["angel", "2000"]]
+tablas_creadas = []
 ejecucion_programa = True
 
 while ejecucion_programa:
@@ -30,7 +31,7 @@ while ejecucion_programa:
     if acceso == 1:
         exito = iniciar_sesion(usuarios_registrados)
         if exito:
-            ejecutar_menu_principal()
+            ejecutar_menu_principal(tablas_creadas)
 
     elif acceso == 2:
         registrar_usuario(usuarios_registrados)
@@ -41,3 +42,7 @@ while ejecucion_programa:
 
     else:
         print("Opción inválida.")
+
+
+#Falta Utilizar mas parametros
+#falta poder agregar filas y columnas en tablas

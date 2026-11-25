@@ -1,11 +1,11 @@
 from modulos.funciones import es_un_numero, validar_rango
 from modulos.tablas import crear_tabla, modificar_tablas, mostrar_tablas
 from modulos.estadistica import calcular_estadisticas
+#from modulos.archivos import leer_csv
 
-def ejecutar_menu_principal() -> bool:
+def ejecutar_menu_principal(tablas_creadas: list) -> bool:
 
     sesion = True
-    tablas_creadas = []
 
     while sesion:
 
@@ -26,18 +26,21 @@ def ejecutar_menu_principal() -> bool:
 
         opcion_menu = int(entrada_menu)
 
-        if not validar_rango(opcion_menu, 1, 7):
-            print("Opción fuera de rango. Seleccione una opción entre 1 y 7.")
+        if not validar_rango(opcion_menu, 1, 6):
+            print("Opción fuera de rango. Seleccione una opción entre 1 y 6.")
             continue
 
         if opcion_menu == 1:
 
-            print("Bienvenido a proyectos")
-
+            proyecto_selec = input("Seleccione un proyecto: ")
+            if datos_tablas == False:
+                print ("Error: primero debe crear las tablas")
+            
         elif opcion_menu == 2:
 
             tabla = crear_tabla()
             tablas_creadas += [tabla]
+            datos_tablas = True
 
             print("Tabla creada correctamente.")
 
@@ -122,3 +125,6 @@ def registrar_usuario(usuarios_registrados: list):
             print("¡Usuario registrado exitosamente!")
     else:
         print("El usuario o la contraseña no pueden estar vacíos.")
+
+
+        
