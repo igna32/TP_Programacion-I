@@ -266,7 +266,8 @@ def agregar_columna(tabla: list):
 
 def modificar_tablas(tablas_creadas: list):
     """
-    Submenú coordinador que permite elegir una tabla y derivar la edición hacia modificación de celda, agregado de fila o agregado de columna.
+    Submenú coordinador que permite elegir una tabla y derivar la 
+    edición hacia modificación de celda, agregado de fila o agregado de columna.
 
     Parámetros:
         tablas_creadas (list): Lista de tablas del proyecto activo.

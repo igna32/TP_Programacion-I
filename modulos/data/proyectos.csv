@@ -7,3 +7,11 @@ FILA;utn;nombres;ignacio,mieres
 PROYECTO;grupopro
 TABLA;grupopro;draco;draco
 FILA;grupopro;draco;draco
+PROYECTO;TP
+TABLA;TP;EQUIPOS;clubes,puntos,pj
+FILA;TP;EQUIPOS;boca,60,10
+FILA;TP;EQUIPOS;river,40,10
+FILA;TP;EQUIPOS;racing,1,10
+PROYECTO;ejemplo
+TABLA;ejemplo;hola;hola
+FILA;ejemplo;hola;si

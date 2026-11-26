@@ -48,7 +48,7 @@ def ejecutar_menu_principal(proyectos: dict) -> bool:
                 if len(proyectos) == 0:
                     print("No hay proyectos creados todavía.")
                 else:
-                    nombres_proyectos = list(proyectos.keys())
+                    nombres_proyectos = list(proyectos)
                     print("\n--- PROYECTOS DISPONIBLES ---")
                     for i in range(len(nombres_proyectos)):
                         clave = nombres_proyectos[i]

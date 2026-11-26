@@ -50,7 +50,8 @@ def cargar_usuarios(usuarios_registrados: list, ruta: str = "modulos/data/usuari
 
 def guardar_proyectos(proyectos: dict, ruta: str = "modulos/data/proyectos.csv"):
     """
-    Serializa la estructura completa del diccionario de proyectos en un archivo CSV utilizando etiquetas de tipo de línea (PROYECTO, TABLA y FILA) y separadores ';' y ','.
+    Serializa la estructura completa del diccionario de proyectos en un archivo CSV
+    utilizando etiquetas de tipo de línea (PROYECTO, TABLA y FILA) y separadores ';' y ','.
 
     Parámetros:
         proyectos (dict): Diccionario maestro donde cada clave es el nombre de un proyecto y su valor es la lista de tablas asociadas.
@@ -91,7 +92,8 @@ def guardar_proyectos(proyectos: dict, ruta: str = "modulos/data/proyectos.csv")
 
 def cargar_proyectos(ruta: str = "modulos/data/proyectos.csv") -> dict:
     """
-    Lee el archivo CSV de proyectos interpretando las etiquetas PROYECTO, TABLA y FILA, reconstruye las listas de columnas y matrices con tipado numérico y devuelve el diccionario completo.
+    Lee el archivo CSV de proyectos interpretando las etiquetas PROYECTO, TABLA y FILA, 
+    reconstruye las listas de columnas y matrices con tipado numérico y devuelve el diccionario completo.
 
     Parámetros:
         ruta (str, opcional): Ruta origen del archivo CSV.
