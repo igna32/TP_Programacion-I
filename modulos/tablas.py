@@ -2,7 +2,15 @@ from modulos.funciones import es_un_numero, validar_rango
 
 
 def crear_tabla() -> list:
+    """
+    Solicita por consola el nombre de la tabla, cantidad y nombres de columnas, y carga fila por fila los datos convirtiendo valores numéricos a int.
 
+    Parámetros:
+        Ninguno.
+
+    Retorna:
+        list: Estructura de tabla de 3 elementos con formato [nombre_tabla, columnas, matriz].
+    """
     print("\n--- CREACIÓN DE NUEVA TABLA ---")
 
     nombre_tabla = input("Ingrese el nombre de la tabla: ")
@@ -66,7 +74,15 @@ def crear_tabla() -> list:
 
 
 def mostrar_tablas(tablas_creadas: list):
+    """
+    Imprime por consola de forma tabulada (separada por '|') todas las tablas disponibles con sus encabezados y filas de datos.
 
+    Parámetros:
+        tablas_creadas (list): Lista de tablas pertenecientes al proyecto activo.
+
+    Retorna:
+        None: Solo realiza salida por pantalla.
+    """
     if len(tablas_creadas) == 0:
         print("Todavía no hay tablas creadas.")
 
@@ -98,8 +114,18 @@ def mostrar_tablas(tablas_creadas: list):
                 print(linea_fila)
 
 
-        
+
 def seleccionar_tabla(tablas_creadas: list, mensaje: str) -> int:
+    """
+    Muestra un listado numerado de las tablas disponibles y valida la selección del usuario dentro del rango permitido.
+
+    Parámetros:
+        tablas_creadas (list): Lista de tablas disponibles para elegir.
+        mensaje (str): Título o consigna contextual a mostrar en el encabezado de selección.
+
+    Retorna:
+        int: Índice base 0 de la tabla seleccionada dentro de tablas_creadas.
+    """
     print(f"\n--- {mensaje} ---")
 
     for i in range(len(tablas_creadas)):
@@ -119,6 +145,15 @@ def seleccionar_tabla(tablas_creadas: list, mensaje: str) -> int:
 
 
 def modificar_celda(tabla: list):
+    """
+    Permite seleccionar una fila y una columna específica de una tabla para reemplazar su valor actual manteniendo el tipado numérico o textual.
+
+    Parámetros:
+        tabla (list): Tabla individual [nombre, columnas, matriz] cuya matriz será mutada por referencia.
+
+    Retorna:
+        None: Modifica la celda directamente sobre la matriz recibida.
+    """
     columnas = tabla[1]
     matriz = tabla[2]
 
@@ -170,6 +205,15 @@ def modificar_celda(tabla: list):
 
 
 def agregar_fila(tabla: list):
+    """
+    Solicita un dato para cada columna existente de la tabla y añade la nueva fila al final de la matriz.
+
+    Parámetros:
+        tabla (list): Tabla individual [nombre, columnas, matriz] (mutada por referencia).
+
+    Retorna:
+        None: Agrega la sublista de fila directamente en tabla[2].
+    """
     columnas = tabla[1]
     matriz = tabla[2]
 
@@ -187,6 +231,15 @@ def agregar_fila(tabla: list):
     print(f"Fila agregada correctamente")
 
 def agregar_columna(tabla: list):
+    """
+    Agrega un nuevo encabezado a la lista de columnas y solicita el dato correspondiente para cada fila existente en la matriz, manteniendo la sincronización dimensional.
+
+    Parámetros:
+        tabla (list): Tabla individual [nombre, columnas, matriz] (mutada por referencia).
+
+    Retorna:
+        None: Actualiza tabla[1] y cada fila de tabla[2] en memoria.
+    """
     columnas = tabla[1]
     matriz = tabla[2]
 
@@ -212,6 +265,15 @@ def agregar_columna(tabla: list):
 
 
 def modificar_tablas(tablas_creadas: list):
+    """
+    Submenú coordinador que permite elegir una tabla y derivar la edición hacia modificación de celda, agregado de fila o agregado de columna.
+
+    Parámetros:
+        tablas_creadas (list): Lista de tablas del proyecto activo.
+
+    Retorna:
+        None: Delega la mutación por referencia a la función elegida.
+    """
     if len(tablas_creadas) == 0:
         print("Error: no hay tablas creadas.")
 

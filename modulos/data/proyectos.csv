@@ -1,0 +1,9 @@
+PROYECTO;utn
+TABLA;utn;nombres;nombre,apellido
+FILA;utn;nombres;martin zotti,zotti
+FILA;utn;nombres;isaias,angel
+FILA;utn;nombres;sofia,garat
+FILA;utn;nombres;ignacio,mieres
+PROYECTO;grupopro
+TABLA;grupopro;draco;draco
+FILA;grupopro;draco;draco

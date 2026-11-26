@@ -1,8 +1,10 @@
 from modulos.menus import ejecutar_menu_principal, iniciar_sesion, registrar_usuario
 from modulos.funciones import es_un_numero, validar_rango
-from modulos.archivos import guardar_usuarios
+from modulos.archivos import guardar_usuarios, cargar_usuarios, guardar_proyectos, cargar_proyectos
+
 usuarios_registrados = [["angel", "2000"]]
-tablas_creadas = []
+usuarios_registrados = cargar_usuarios(usuarios_registrados)
+proyectos = cargar_proyectos()
 ejecucion_programa = True
 
 while ejecucion_programa:
@@ -19,30 +21,22 @@ while ejecucion_programa:
 
     if not es_un_numero(entrada_acceso):
         print("Por favor, ingrese una opción numérica válida.")
-        continue
-
-    acceso = int(entrada_acceso)
-
-    if not validar_rango(acceso, 1, 3):
-        print("Opción fuera de rango. Seleccione una opción entre 1 y 3.")
-        continue
-
-
-    if acceso == 1:
-        exito = iniciar_sesion(usuarios_registrados)
-        if exito:
-            ejecutar_menu_principal(tablas_creadas)
-
-    elif acceso == 2:
-        registrar_usuario(usuarios_registrados)
-
-    elif acceso == 3:
-        print("Usted salió del programa.")
-        ejecucion_programa = False
 
     else:
-        print("Opción inválida.")
+        acceso = int(entrada_acceso)
 
+        if not validar_rango(acceso, 1, 3):
+            print("Opción fuera de rango. Seleccione una opción entre 1 y 3.")
 
-#Falta Utilizar mas parametros
-#falta poder agregar filas y columnas en tablas
+        elif acceso == 1:
+            exito = iniciar_sesion(usuarios_registrados)
+            if exito:
+                ejecutar_menu_principal(proyectos)
+
+        elif acceso == 2:
+            registrar_usuario(usuarios_registrados)
+
+        elif acceso == 3:
+            print("Usted salió del programa.")
+            ejecucion_programa = False
+

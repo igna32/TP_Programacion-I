@@ -2,6 +2,15 @@ from modulos.tablas import seleccionar_tabla
 from modulos.funciones import es_un_numero, validar_rango
 
 def mostrar_frecuencias(datos: list):
+    """
+    Calcula y muestra el conteo total de registros y la frecuencia absoluta de aparición de cada valor único (aplicable tanto a texto como a números).
+
+    Parámetros:
+        datos (list): Lista con todos los valores extraídos de la columna seleccionada.
+
+    Retorna:
+        None: Imprime el desglose de frecuencias por consola.
+    """
     print(f"Conteo total de datos: {len(datos)}")
 
     valores_unicos = []
@@ -26,6 +35,15 @@ def mostrar_frecuencias(datos: list):
 
 
 def calcular_medidas_numericas(valores: list):
+    """
+    Calcula e imprime medidas de rango (mínimo, máximo, amplitud), tendencia central (media aritmética y geométrica), dispersión (varianza y desviación estándar) y posición (mediana mediante ordenamiento burbuja).
+
+    Parámetros:
+        valores (list): Lista de enteros extraídos de la columna analizada.
+
+    Retorna:
+        None: Imprime el reporte matemático por consola sin alterar el orden de la lista original.
+    """
     n = len(valores)
     val_max = valores[0]
     val_min = valores[0]
@@ -91,7 +109,15 @@ def calcular_medidas_numericas(valores: list):
 
 
 def calcular_estadisticas(tablas_creadas: list):
+    """
+    Orquesta el análisis estadístico permitiendo elegir tabla y columna, separando los datos en lista general (para frecuencias) y lista numérica (para medidas matemáticas).
 
+    Parámetros:
+        tablas_creadas (list): Lista de tablas del proyecto activo.
+
+    Retorna:
+        None: Genera el reporte estadístico completo en consola.
+    """
     if len(tablas_creadas) == 0:
         print("Error: no hay tablas creadas para analizar.")
 
